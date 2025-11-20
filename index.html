@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADYPU Club Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FFD700; /* Gold */
+            --secondary: #000000; /* Black */
+            --accent: #B8860B; /* Dark Goldenrod */
+            --light: #1a1a1a; /* Dark Gray */
+            --dark: #121212; /* Very Dark Gray */
+            --darker: #0a0a0a; /* Almost Black */
+            --success: #32CD32; /* Lime Green */
+            --warning: #FFA500; /* Orange */
+            --danger: #FF4500; /* Orange Red */
+            --gray: #808080; /* Gray */
+            --text: #FFFFFF; /* White */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            min-height: 100vh;
+            color: var(--text);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--dark);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            height: 50px;
+            filter: brightness(0) invert(1);
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: var(--darker);
+            border-radius: 25px;
+            padding: 8px 15px;
+            width: 400px;
+            transition: all 0.3s;
+        }
+
+        .search-container:focus-within {
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .search-container input {
+            background: transparent;
+            border: none;
+            color: var(--text);
+            padding: 8px;
+            width: 100%;
+            outline: none;
+        }
+
+        .search-container i {
+            color: var(--gray);
+            margin-right: 10px;
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--light);
+            border-radius: 0 0 10px 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .search-result-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .search-result-item:hover {
+            background: var(--dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Banner Styles */
+        .banner-container {
+            position: relative;
+            margin-bottom: 40px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .banner-slider {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 300px;
+        }
+
+        .banner {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .banner-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+        }
+
+        .banner-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            z-index: 10;
+            padding: 0 15px;
+        }
+
+        .banner-nav button {
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .banner-nav button:hover {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .banner-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .banner-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .banner-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+        .rsvp-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .rsvp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            background: var(--success);
+        }
+
+        /* Main Content Styles */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+            color: var(--text);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .about-section {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .about-section h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .about-section p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .clubs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .club-card {
+            background: var(--light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .club-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .club-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .club-info {
+            padding: 15px;
+        }
+
+        .club-info h3 {
+            margin-bottom: 5px;
+            color: var(--text);
+        }
+
+        .club-info p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .club-rating {
+            display: flex;
+            align-items: center;
+            margin-top: 5px;
+        }
+
+        .club-rating i {
+            color: var(--accent);
+            margin-right: 5px;
+        }
+
+        .club-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .club-actions button {
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .club-actions button:hover {
+            background: var(--dark);
+            transform: scale(1.1);
+        }
+
+        .add-club-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-club-btn:hover {
+            background: var(--success);
+            transform: translateY(-2px);
+        }
+
+        .add-event-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-event-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .add-session-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-session-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .event-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .event-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .event-card p {
+            color: var(--gray);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .event-card i {
+            width: 20px;
+            color: var(--accent);
+        }
+
+        .event-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .sessions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .session-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .session-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .session-card h3 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .session-card p {
+            color: var(--gray);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .session-card i {
+            width: 20px;
+            color: var(--primary);
+        }
+
+        .session-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .modal-container {
+            background-color: var(--light);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            position: relative;
+            margin: 20px;
+        }
+
+        .modal-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+        }
+
+        .modal-form {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--dark);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: var(--darker);
+            color: var(--text);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.3);
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: var(--gray);
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg);
+            color: var(--accent);
+        }
+
+        /* Event Details Modal */
+        .event-details-modal {
+            max-width: 800px;
+        }
+
+        .event-details-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-details-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .event-details-info {
+            padding: 0 20px 20px;
+        }
+
+        .event-details-info h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .event-details-info p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        /* Club Details Page */
+        .club-details {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .club-header {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .club-logo {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .club-info-large h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .club-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .club-meta div {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--dark);
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+
+        .club-description {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .club-team {
+            margin: 30px 0;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-member img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border: 3px solid var(--primary);
+        }
+
+        .team-member h4 {
+            margin-bottom: 5px;
+        }
+
+        .team-member p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .club-events {
+            margin-top: 40px;
+        }
+
+        .current-event {
+            background: var(--dark);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .current-event h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .qr-code {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .qr-code img {
+            width: 150px;
+            height: 150px;
+        }
+
+        .attendance-list {
+            margin-top: 20px;
+        }
+
+        .attendance-list h3 {
+            margin-bottom: 10px;
+        }
+
+        .attendance-list ul {
+            list-style: none;
+            max-height: 200px;
+            overflow-y: auto;
+            background: var(--darker);
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .attendance-list li {
+            padding: 5px 0;
+            border-bottom: 1px solid var(--dark);
+        }
+
+        .back-to-clubs {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 20px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .back-to-clubs:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            background: var(--success);
+        }
+
+        /* Attendance Status */
+        .attendance-status {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        .present {
+            background-color: var(--success);
+        }
+
+        .absent {
+            background-color: var(--danger);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-container {
+                width: 100%;
+            }
+            
+            .banner-slider {
+                height: 200px;
+            }
+            
+            .club-header {
+                flex-direction: column;
+            }
+            
+            .club-logo {
+                width: 100%;
+                height: auto;
+            }
+            
+            .event-details-content {
+                flex-direction: column;
+            }
+            
+            .event-details-image {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Website Content -->
+    <div id="mainContent">
+        <!-- Line ~20: Header Section -->
+        <header>
+            <nav class="navbar">
+                <!-- Logo on left -->
+                <div style="border:1px solid gold; padding:5px; display:inline-block">
+                    <img src="./img/adypu.jpg" alt="ADYPU" 
+                         style="height:50px; display:block;">
+                </div>
+                
+                <!-- Search bar in middle -->
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search clubs, events...">
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+                
+                <!-- Navigation links on right -->
+                <div class="nav-links">
+                    <a href="#" class="active">Home</a>
+                    <a href="#">Events</a>
+                    <a href="#">Clubs</a>
+                    <a href="#">About</a>
+                    <div class="user-auth">
+                        <button id="loginBtn" class="auth-btn">Login</button>
+                        <button id="registerBtn" class="auth-btn">Register</button>
+                        <div id="userProfile" style="display:none;">
+                            <img id="userAvatar" src="img/default-avatar.jpg" alt="User">
+                            <span id="usernameDisplay"></span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        
+        <style>
+            /* Navbar container */
+            .navbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 15px 20px;
+                gap: 20px;
+            }
+            
+            /* Logo styling */
+            .logo-container {
+                flex: 0 0 auto;
+            }
+            
+            .logo {
+                height: 50px;
+                width: auto;
+                max-width: 150px;
+                object-fit: contain;
+            }
+            
+            /* Search bar styling */
+            .search-container {
+                flex: 1;
+                max-width: 500px;
+                display: flex;
+                align-items: center;
+                background: var(--darker);
+                border-radius: 25px;
+                padding: 8px 15px;
+                border: 1px solid var(--primary);
+            }
+            
+            .search-container i {
+                color: var(--primary);
+                margin-right: 10px;
+            }
+            
+            .search-container input {
+                background: transparent;
+                border: none;
+                color: var(--text);
+                width: 100%;
+                outline: none;
+            }
+            
+            /* Navigation links */
+            .nav-links {
+                flex: 0 0 auto;
+                display: flex;
+                gap: 20px;
+            }
+            
+            .nav-links a {
+                color: var(--primary);
+                text-decoration: none;
+                font-weight: 500;
+                padding: 5px 10px;
+                border-radius: 5px;
+                transition: all 0.3s;
+            }
+            
+            .nav-links a:hover {
+                background: var(--primary);
+                color: var(--secondary);
+            }
+            
+            .nav-links a.active {
+                background: var(--primary);
+                color: var(--secondary);
+            }
+            
+            /* Responsive adjustments */
+            @media (max-width: 768px) {
+                .navbar {
+                    flex-wrap: wrap;
+                    padding: 10px;
+                }
+                
+                .logo {
+                    height: 40px;
+                }
+                
+                .search-container {
+                    order: 3;
+                    width: 100%;
+                    margin-top: 10px;
+                }
+            }
+        </style>
+
+        <!-- Banner Slider -->
+        <div class="banner-container">
+            <div class="banner-slider" id="bannerSlider">
+                <div class="banner">
+                    <img src="img/bannerq.jpg" alt="Hackathon Event">
+                    <div class="banner-content">
+                        <h1>Annual Tech Hackathon</h1>
+                        <p>Join us for 24 hours of coding, learning and fun!</p>
+                        <button id="rsvpButton" class="rsvp-btn">RSVP NOW</button>
+                    </div>
+                </div>
+                <div class="banner">
+                    <img src="img/bannergdg.jpg" alt="GDSC Event">
+                    <div class="banner-content">
+                        <h1>Google Developer Days</h1>
+                        <p>Learn from Google experts and developers</p>
+                        <button class="rsvp-btn">LEARN MORE</button>
+                    </div>
+                </div>
+                <div class="banner">
+                    <img src="img/bannerc.jpg" alt="Cyber Event">
+                    <div class="banner-content">
+                        <h1>Cyber Security Workshop</h1>
+                        <p>Master the art of securing digital systems</p>
+                        <button class="rsvp-btn">REGISTER NOW</button>
+                    </div>
+                </div>
+            </div>
+            <div class="banner-nav">
+                <button id="prevBanner"><i class="fas fa-chevron-left"></i></button>
+                <button id="nextBanner"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="banner-dots" id="bannerDots"></div>
+        </div>
+
+        <div class="container">
+            <div class="about-section">
+                <h2>About ADYPU Clubs</h2>
+                <p>Welcome to the ADYPU Club Portal, your gateway to student organizations and activities at Ajeenkya DY Patil University. Our clubs provide opportunities for students to explore their interests, develop new skills, and connect with like-minded peers.</p>
+                <p>From technical clubs like GDSC and Qurians to cultural organizations like House of Arts, we have something for everyone. Join a club today and start your journey of learning and growth!</p>
+            </div>
+
+            <h2 class="section-title">Our Clubs</h2>
+            <button id="addClubBtn" class="add-club-btn">
+                <i class="fas fa-plus"></i> Add New Club
+            </button>
+            <div class="clubs-grid" id="clubsGrid">
+                <!-- Clubs will be loaded dynamically -->
+            </div>
+            <!-- In your clubs section (usually in main content area) -->
+<div class="clubs-grid" id="clubsGrid">
+    <!-- GDSC Club -->
+    <div class="club-card" data-id="1">
+        <div class="club-actions">
+            <button class="edit-club"><i class="fas fa-edit"></i></button>
+            <button class="delete-club"><i class="fas fa-trash"></i></button>
+        </div>
+        <img src="img/gdg logo.png" alt="GDSC Club">
+        <div class="club-info">
+            <h3>GDSC</h3>
+            <div class="club-rating">
+                <i class="fas fa-star"></i>
+                <p>92% (45 members)</p>
+            </div>
+            <p>Google Developer Student Clubs for tech enthusiasts...</p>
+        </div>
+    </div>
+
+    <!-- Qurians Club -->
+    <div class="club-card" data-id="2">
+        <div class="club-actions">
+            <button class="edit-club"><i class="fas fa-edit"></i></button>
+            <button class="delete-club"><i class="fas fa-trash"></i></button>
+        </div>
+        <img src="qurians logo.png" alt="Qurians Club">
+        <div class="club-info">
+            <h3>Qurians</h3>
+            <div class="club-rating">
+                <i class="fas fa-star"></i>
+                <p>93% (38 members)</p>
+            </div>
+            <p>Tech & Innovation Club for cutting-edge technologies...</p>
+        </div>
+    </div>
+
+    <!-- Cyber Alchemist Club -->
+    <div class="club-card" data-id="3">
+        <div class="club-actions">
+            <button class="edit-club"><i class="fas fa-edit"></i></button>
+            <button class="delete-club"><i class="fas fa-trash"></i></button>
+        </div>
+        <img src="img/alchemist logo.jpg" alt="Cyber Alchemist">
+        <div class="club-info">
+            <h3>Cyber Alchemist</h3>
+            <div class="club-rating">
+                <i class="fas fa-star"></i>
+                <p>87% (28 members)</p>
+            </div>
+            <p>Cyber Security Club focused on ethical hacking...</p>
+        </div>
+    </div>
+
+    <!-- NSS Club (New Addition) -->
+    <div class="club-card" data-id="4">
+        <div class="club-actions">
+            <button class="edit-club"><i class="fas fa-edit"></i></button>
+            <button class="delete-club"><i class="fas fa-trash"></i></button>
+        </div>
+        <img src="img/nss logo.jpg" alt="NSS Club">
+        <div class="club-info">
+            <h3>NSS</h3>
+            <div class="club-rating">
+                <i class="fas fa-star"></i>
+                <p>95% (60 members)</p>
+            </div>
+            <p>National Service Scheme for social service activities...</p>
+        </div>
+    </div>
+</div>
+
+            <h2 class="section-title">Upcoming Events</h2>
+            <button id="addEventBtn" class="add-event-btn">
+                <i class="fas fa-plus"></i> Add New Event
+            </button>
+            <div class="events-grid" id="eventsGrid">
+                <!-- Events will be loaded dynamically -->
+            </div>
+
+            <h2 class="section-title">Training Sessions</h2>
+            <button id="addSessionBtn" class="add-session-btn">
+                <i class="fas fa-plus"></i> Add New Session
+            </button>
+            <div class="sessions-grid" id="sessionsGrid">
+                <!-- Sessions will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Club Details Page -->
+    <div id="clubDetails" class="club-details">
+        <a href="#" id="backToClubs" class="back-to-clubs">
+            <i class="fas fa-arrow-left"></i> Back to Clubs
+        </a>
+        <div class="club-header">
+            <img id="clubDetailLogo" src="" alt="Club Logo" class="club-logo">
+            <div class="club-info-large">
+                <h1 id="clubDetailName">Club Name</h1>
+                <div class="club-meta">
+                    <div><i class="fas fa-users"></i> <span id="clubDetailMembers">0</span> Members</div>
+                    <div><i class="fas fa-star"></i> <span id="clubDetailRating">0</span>% Rating</div>
+                    <div><i class="fas fa-calendar-alt"></i> Founded: <span id="clubDetailFounded">2023</span></div>
+                </div>
+                <p id="clubDetailDescription" class="club-description">
+                    Club description will appear here...
+                </p>
+            </div>
+        </div>
+        <!-- Inside index.html or gdsc.html -->
+<section class="team-section">
+    <h2>Meet Our Team</h2>
+    
+    <div style="
+  background: linear-gradient(90deg, #FFD700, #FFEC8B, #FFD700);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  margin: 25px auto;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  max-width: 900px;
+">
+
+  <!-- Aryan - Lead -->
+  <div style="text-align: center; padding: 0 15px;">
+    <img src="img/aryan sinha.png" alt="GDSC Lead" 
+         style="width:110px; height:110px; border-radius:50%; border: 3px solid white; object-fit: cover; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+    <h3 style="margin:12px 0 4px; color:#222; font-size:1.1em;">Aryan Sinha</h3>
+    <p style="margin:0; color:#444; font-weight:500; font-size:0.9em;">GDSC Lead</p>
+  </div>
+
+  <!-- Vertical Divider -->
+  <div style="width:1px; height:80px; background:rgba(255,255,255,0.5);"></div>
+
+  <!-- Manas - Co-Lead -->
+  <div style="text-align: center; padding: 0 15px;">
+    <img src="img/manas hiremath.png" alt="GDSC Co-Lead" 
+         style="width:110px; height:110px; border-radius:50%; border: 3px solid white; object-fit: cover; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+    <h3 style="margin:12px 0 4px; color:#222; font-size:1.1em;">Manas Hiremath</h3>
+    <p style="margin:0; color:#444; font-weight:500; font-size:0.9em;">GDSC Co-Lead</p>
+  </div>
+
+  <!-- Vertical Divider -->
+  <div style="width:1px; height:80px; background:rgba(255,255,255,0.5);"></div>
+
+  <!-- Vishal Sir - Faculty Advisor -->
+  <div style="text-align: center; padding: 0 15px;">
+    <img src="img/vishal shirsath.png" alt="Faculty Advisor" 
+         style="width:110px; height:110px; border-radius:50%; border: 3px solid white; object-fit: cover; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+    <h3 style="margin:12px 0 4px; color:#222; font-size:1.1em;">Vishal shirsath</h3>
+    <p style="margin:0; color:#444; font-weight:500; font-size:0.9em;">Faculty Advisor</p>
+  </div>
+
+</div>
+  </section>
+
+
+        <div class="club-team-member">
+            <h2>Club Team</h2>
+            <div class="team-grid" id="clubTeamGrid">
+                <!-- Team members will be added here -->
+            </div>
+        </div>
+    
+  
+  <div style="width:2px; height:100px; background:white; opacity:0.7;"></div>
+  <div class="club-events">
+    <div class="current-event">
+        <h2>Current Event</h2>
+        <h3 id="currentEventName">Event Name</h3>
+        <p><i class="fas fa-calendar-alt"></i> <span id="currentEventDate">Date</span> at <span id="currentEventTime">Time</span></p>
+        <p><i class="fas fa-map-marker-alt"></i> <span id="currentEventLocation">Location</span></p>
+        <p id="currentEventDescription">Event description will appear here...</p>
+        
+        <div class="qr-code">
+            <img id="qrCodeImage" src="img/qr-code.png" alt="Event QR Code">
+            <p>Scan to check-in</p>
+        </div>
+        
+        <div class="attendance-list">
+            <h3>Attendance (<span id="attendanceCount">0</span>/<span id="totalRSVP">0</span>)</h3>
+            <ul id="attendanceList">
+                <!-- Attendance list will be added here -->
+            </ul>
+        </div>
+    </div>
+
+    <h2>Upcoming Events</h2>
+    <div id="clubEventsList" class="events-grid">
+        <!-- Club-specific events will appear here -->
+    </div>
+</div>
+
+</div>
+
+       
+        <div class="club-details">
+            <h1>Google Developer Student Clubs</h1>
+            
+            <!-- Leadership Info -->
+            <div class="club-leaders">
+              <!-- 👇 Paste Here -->
+              <div class="team-lead">
+                <img src="img/aryan sinha.png" alt="GDSC Lead">
+                <h3>Royce</h3>
+                <p>GDSC Lead</p>
+              </div>
+            </div>
+          </div>
+          
+    </div>
+
+    <!-- RSVP Form Overlay -->
+    <div id="rsvpOverlay" class="modal-overlay">
+        <div class="modal-container">
+            <button id="closeRsvp" class="close-btn">&times;</button>
+            <div class="modal-header">
+                <h2 id="rsvpEventTitle">Event RSVP</h2>
+                <p id="rsvpEventDescription">Register for this event</p>
+            </div>
+            <form id="rsvpForm" class="modal-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">University Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="Enter your university email" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentId">Student ID</label>
+                    <input type="text" id="studentId" class="form-control" placeholder="Enter your student ID" required>
+                </div>
+                <div class="form-group">
+                    <label for="year">Current Year</label>
+                    <select id="year" class="form-control">
+                        <option value="first">First Year</option>
+                        <option value="second">Second Year</option>
+                        <option value="third">Third Year</option>
+                        <option value="fourth">Fourth Year</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Submit RSVP</button>
+                <button type="button" id="cancelRsvp" class="btn btn-secondary">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Event Details Modal -->
+    <div id="eventDetailsModal" class="modal-overlay">
+        <div class="modal-container event-details-modal">
+            <button id="closeEventDetails" class="close-btn">&times;</button>
+            <div class="event-details-content">
+                <img id="eventDetailsImage" src="" alt="Event Image" class="event-details-image">
+                <div class="event-details-info">
+                    <h3 id="eventDetailsName">Event Name</h3>
+                    <p><i class="fas fa-calendar-alt"></i> <span id="eventDetailsDate">Date</span> at <span id="eventDetailsTime">Time</span></p>
+                    <p><i class="fas fa-map-marker-alt"></i> <span id="eventDetailsLocation">Location</span></p>
+                    <p id="eventDetailsDescription">Event description will appear here...</p>
+                    <button id="rsvpFromDetails" class="rsvp-btn">RSVP NOW</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Club Modal -->
+    <div id="addClubModal" class="modal-overlay">
+        <div class="modal-container">
+            <button id="closeClubModal" class="close-btn">&times;</button>
+            <div class="modal-header">
+                <h2>Add New Club</h2>
+            </div>
+            <form id="clubForm" class="modal-form">
+                <div class="form-group">
+                    <label for="clubName">Club Name</label>
+                    <input type="text" id="clubName" class="form-control" placeholder="Enter club name" required>
+                </div>
+                <div class="form-group">
+                    <label for="clubDescription">Description</label>
+                    <textarea id="clubDescription" class="form-control" placeholder="Enter club description" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="clubLeader">Club Leader</label>
+                    <input type="text" id="clubLeader" class="form-control" placeholder="Enter leader name" required>
+                </div>
+                <div class="form-group">
+                    <label for="clubMembers">Number of Members</label>
+                    <input type="number" id="clubMembers" class="form-control" placeholder="Enter number of members" required>
+                </div>
+                <div class="form-group">
+                    <label for="clubImage">Image URL</label>
+                    <input type="text" id="clubImage" class="form-control" placeholder="Enter image URL" required>
+                </div>
+                <div class="form-group">
+                    <label for="clubRating">Rating (%)</label>
+                    <input type="number" id="clubRating" class="form-control" placeholder="Enter rating percentage" min="0" max="100" required>
+                </div>
+                <button type="submit" class="btn">Add Club</button>
+                <button type="button" id="cancelClub" class="btn btn-secondary">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Event Modal -->
+    <div id="addEventModal" class="modal-overlay">
+        <div class="modal-container">
+            <button id="closeEventModal" class="close-btn">&times;</button>
+            <div class="modal-header">
+                <h2>Add New Event</h2>
+            </div>
+            <form id="eventForm" class="modal-form">
+                <div class="form-group">
+                    <label for="eventName">Event Name</label>
+                    <input type="text" id="eventName" class="form-control" placeholder="Enter event name" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventImage">Image URL</label>
+                    <input type="text" id="eventImage" class="form-control" placeholder="Enter image URL" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDate">Event Date</label>
+                    <input type="date" id="eventDate" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventTime">Event Time</label>
+                    <input type="time" id="eventTime" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventLocation">Location</label>
+                    <input type="text" id="eventLocation" class="form-control" placeholder="Enter event location" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDescription">Description</label>
+                    <textarea id="eventDescription" class="form-control" placeholder="Enter event description" required></textarea>
+                </div>
+                <button type="submit" class="btn">Add Event</button>
+                <button type="button" id="cancelEvent" class="btn btn-secondary">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Session Modal -->
+    <div id="addSessionModal" class="modal-overlay">
+        <div class="modal-container">
+            <button id="closeSessionModal" class="close-btn">&times;</button>
+                        <!-- Add Session Modal -->
+                        <div class="modal-header">
+                            <h2>Add New Training Session</h2>
+                        </div>
+                        <form id="sessionForm" class="modal-form">
+                            <div class="form-group">
+                                <label for="sessionName">Session Name</label>
+                                <input type="text" id="sessionName" class="form-control" placeholder="Enter session name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sessionImage">Image URL</label>
+                                <input type="text" id="sessionImage" class="form-control" placeholder="Enter image URL" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sessionDate">Session Date</label>
+                                <input type="date" id="sessionDate" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sessionTime">Session Time</label>
+                                <input type="time" id="sessionTime" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sessionLocation">Location</label>
+                                <input type="text" id="sessionLocation" class="form-control" placeholder="Enter session location" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sessionInstructor">Instructor</label>
+                                <input type="text" id="sessionInstructor" class="form-control" placeholder="Enter instructor name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sessionDescription">Description</label>
+                                <textarea id="sessionDescription" class="form-control" placeholder="Enter session description" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">Add Session</button>
+                            <button type="button" id="cancelSession" class="btn btn-secondary">Cancel</button>
+                        </form>
+                    </div>
+                </div>
+            
+                <script> 
+                    document.addEventListener('DOMContentLoaded', function() {
+                        // DOM Elements
+                        const mainContent = document.getElementById('mainContent');
+                        const clubDetails = document.getElementById('clubDetails');
+                        const backToClubs = document.getElementById('backToClubs');
+                        const clubsGrid = document.getElementById('clubsGrid');
+                        const eventsGrid = document.getElementById('eventsGrid');
+                        const sessionsGrid = document.getElementById('sessionsGrid');
+                        const clubEventsList = document.getElementById('clubEventsList');
+                        const clubTeamGrid = document.getElementById('clubTeamGrid');
+                        const attendanceList = document.getElementById('attendanceList');
+                        const searchInput = document.getElementById('searchInput');
+                        const searchResults = document.getElementById('searchResults');
+                        
+                        // Banner elements
+                        const bannerSlider = document.getElementById('bannerSlider');
+                        const prevBanner = document.getElementById('prevBanner');
+                        const nextBanner = document.getElementById('nextBanner');
+                        const bannerDots = document.getElementById('bannerDots');
+                        let currentSlide = 0;
+                        let bannerInterval;
+                        
+                        // Sample data for clubs, events and sessions
+                        const clubsData = [
+                            {
+                                id: 1,
+                                name: "GDSC",
+                                description: "Google Developer Student Clubs are university based community groups for students interested in Google developer technologies. Students from all undergraduate or graduate programs with an interest in growing as a developer are welcome.",
+                                leader: "Royce",
+                                coLeader: "Priya",
+                                members: "45",
+                                rating: "92",
+                                founded: "2021",
+                                image: "img/gdsc.jpg",
+                                team: [
+                                    { name: "Royce", role: "Lead", image: "img/team1.jpg" },
+                                    { name: "Priya", role: "Co-Lead", image: "img/team2.jpg" },
+                                    { name: "Aarav", role: "Tech Head", image: "img/team3.jpg" },
+                                    { name: "Neha", role: "Event Manager", image: "img/team4.jpg" }
+                                ],
+                                currentEvent: {
+                                    name: "Android Workshop",
+                                    date: "2023-11-15",
+                                    time: "14:00",
+                                    location: "Tech Lab 101",
+                                    description: "Learn Android development basics from industry experts. This workshop will cover fundamentals of Android app development using Kotlin.",
+                                    image: "img/gdsc-event.jpg",
+                                    rsvpList: []
+                                },
+                                events: [
+                                    {
+                                        name: "Android Workshop",
+                                        date: "2023-11-15",
+                                        time: "14:00",
+                                        location: "Tech Lab 101",
+                                        description: "Learn Android development basics",
+                                        image: "img/gdsc-event.jpg"
+                                    },
+                                    {
+                                        name: "Cloud Study Jam",
+                                        date: "2023-12-05",
+                                        time: "10:00",
+                                        location: "Computer Lab 2",
+                                        description: "Hands-on workshop on Google Cloud",
+                                        image: "img/cloud-event.jpg"
+                                    }
+                                ],
+                                attendance: []
+                            },
+                            {
+                                id: 2,
+                                name: "Qurians",
+                                description: "Tech & Innovation Club focused on cutting-edge technologies and innovative solutions. We organize hackathons, workshops and tech talks to foster innovation among students.",
+                                leader: "Quitana",
+                                coLeader: "Arjun",
+                                members: "38",
+                                rating: "93",
+                                founded: "2020",
+                                image: "img/qurians logo.png",
+                                team: [
+                                    { name: "Quitana", role: "Lead", image: "img/team5.jpg" },
+                                    { name: "Arjun", role: "Co-Lead", image: "img/team6.jpg" },
+                                    { name: "Riya", role: "Tech Head", image: "img/team7.jpg" },
+                                    { name: "Vedant", role: "Design Head", image: "img/team8.jpg" }
+                                ],
+                                currentEvent: {
+                                    name: "AI Hackathon",
+                                    date: "2023-11-20",
+                                    time: "10:00",
+                                    location: "Main Auditorium",
+                                    description: "24-hour hackathon on AI solutions for real-world problems. Teams will compete to build innovative AI applications.",
+                                    image: "img/hackathon-event.jpg",
+                                    rsvpList: []
+                                },
+                                events: [
+                                    {
+                                        name: "AI Hackathon",
+                                        date: "2023-11-20",
+                                        time: "10:00",
+                                        location: "Main Auditorium",
+                                        description: "24-hour hackathon on AI solutions",
+                                        image: "img/hackathon-event.jpg"
+                                    },
+                                    {
+                                        name: "Blockchain Workshop",
+                                        date: "2023-12-10",
+                                        time: "15:00",
+                                        location: "Seminar Hall",
+                                        description: "Introduction to blockchain technology",
+                                        image: "img/blockchain-event.jpg"
+                                    }
+                                ],
+                                attendance: []
+                            },
+                            {
+                                id: 3,
+                                name: "Cyber Alchemist",
+                                description: "Cyber Security Club focused on ethical hacking and security research. We conduct CTF competitions, security workshops and awareness programs.",
+                                leader: "Alex",
+                                coLeader: "Zara",
+                                members: "28",
+                                rating: "87",
+                                founded: "2022",
+                                image: "img/cyber.jpg",
+                                team: [
+                                    { name: "Alex", role: "Lead", image: "img/team9.jpg" },
+                                    { name: "Zara", role: "Co-Lead", image: "img/team10.jpg" },
+                                    { name: "Rohan", role: "Security Head", image: "img/team11.jpg" },
+                                    { name: "Ananya", role: "Event Coordinator", image: "img/team12.jpg" }
+                                ],
+                                currentEvent: {
+                                    name: "CTF Competition",
+                                    date: "2023-11-25",
+                                    time: "16:00",
+                                    location: "Computer Lab 3",
+                                    description: "Capture The Flag cybersecurity competition with challenges in web security, forensics, cryptography and more.",
+                                    image: "img/ctf-event.jpg",
+                                    rsvpList: []
+                                },
+                                events: [
+                                    {
+                                        name: "CTF Competition",
+                                        date: "2023-11-25",
+                                        time: "16:00",
+                                        location: "Computer Lab 3",
+                                        description: "Capture The Flag cybersecurity competition",
+                                        image: "img/ctf-event.jpg"
+                                    },
+                                    {
+                                        name: "Ethical Hacking Workshop",
+                                        date: "2023-12-15",
+                                        time: "13:00",
+                                        location: "Tech Lab 2",
+                                        description: "Learn ethical hacking techniques",
+                                        image: "img/hacking-event.jpg"
+                                    }
+                                ],
+                                attendance: []
+                            }
+                        ];
+            
+                        const eventsData = [
+                            {
+                                name: "Tech Symposium",
+                                date: "2023-11-10",
+                                time: "09:00",
+                                location: "Main Auditorium",
+                                description: "Annual technology symposium featuring industry experts",
+                                image: "img/symposium-event.jpg",
+                                rsvpList: []
+                            },
+                            {
+                                name: "Coding Competition",
+                                date: "2023-11-18",
+                                time: "13:00",
+                                location: "Computer Lab 2",
+                                description: "Inter-department coding competition",
+                                image: "img/coding-event.jpg",
+                                rsvpList: []
+                            }
+                        ];
+            
+                        const sessionsData = [
+                            {
+                                name: "Web Development Bootcamp",
+                                date: "2023-11-12",
+                                time: "10:00",
+                                location: "Tech Lab 1",
+                                instructor: "Prof. Sharma",
+                                description: "Intensive 2-day bootcamp covering HTML, CSS, JavaScript and React",
+                                image: "img/webdev-session.jpg",
+                                rsvpList: []
+                            },
+                            {
+                                name: "Data Science Fundamentals",
+                                date: "2023-11-22",
+                                time: "14:00",
+                                location: "Data Lab",
+                                instructor: "Dr. Patel",
+                                description: "Introduction to Python for data analysis and visualization",
+                                image: "img/datascience-session.jpg",
+                                rsvpList: []
+                            }
+                        ];
+            
+                        // Search functionality
+                        const searchData = [
+                            { type: "club", name: "GDSC", description: "Google Developer Student Club" },
+                            { type: "club", name: "Qurians", description: "Tech & Innovation Club" },
+                            { type: "club", name: "Cyber Alchemist", description: "Cyber Security Club" },
+                            { type: "club", name: "House of Arts", description: "Creative Arts Club" },
+                            { type: "event", name: "Tech Symposium", description: "Annual technology event" },
+                            { type: "event", name: "Coding Competition", description: "Inter-department coding challenge" },
+                            { type: "event", name: "AI Hackathon", description: "24-hour AI development competition" },
+                            { type: "session", name: "Web Development Bootcamp", description: "Learn web development" },
+                            { type: "session", name: "Data Science Fundamentals", description: "Introduction to data science" },
+                            { type: "home", name: "Home", description: "Return to homepage" },
+                            { type: "about", name: "About", description: "Learn about ADYPU Clubs" }
+                        ];
+            
+                        // Initialize the app
+                        function init() {
+                            renderClubs();
+                            renderEvents();
+                            renderSessions();
+                            setupBannerSlider();
+                            setupEventListeners();
+                            setupSearch();
+                        }
+            
+                        // Render clubs to the grid
+                        function renderClubs() {
+                            clubsGrid.innerHTML = '';
+                            clubsData.forEach(club => {
+                                const clubCard = document.createElement('div');
+                                clubCard.className = 'club-card';
+                                clubCard.dataset.id = club.id;
+                                clubCard.innerHTML = `
+                                    <div class="club-actions">
+                                        <button class="edit-club"><i class="fas fa-edit"></i></button>
+                                        <button class="delete-club"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                    <img src="${club.image}" alt="${club.name}">
+                                    <div class="club-info">
+                                        <h3>${club.name}</h3>
+                                        <div class="club-rating">
+                                            <i class="fas fa-star"></i>
+                                            <p>${club.rating}% &ThinSpace; ${club.members} members</p>
+                                        </div>
+                                        <p>${club.description.substring(0, 60)}...</p>
+                                    </div>
+                                `;
+                                clubsGrid.appendChild(clubCard);
+                            });
+                        }
+            
+                        // Render events to the grid
+                        function renderEvents() {
+                            eventsGrid.innerHTML = '';
+                            eventsData.forEach(event => {
+                                const eventCard = document.createElement('div');
+                                eventCard.className = 'event-card';
+                                eventCard.innerHTML = `
+                                    <img src="${event.image}" alt="${event.name}" class="event-image">
+                                    <h3>${event.name}</h3>
+                                    <p><i class="fas fa-calendar-alt"></i> ${event.date} at ${event.time}</p>
+                                    <p><i class="fas fa-map-marker-alt"></i> ${event.location}</p>
+                                    <p>${event.description.substring(0, 80)}...</p>
+                                `;
+                                eventsGrid.appendChild(eventCard);
+                            });
+                        }
+            
+                        // Render sessions to the grid
+                        function renderSessions() {
+                            sessionsGrid.innerHTML = '';
+                            sessionsData.forEach(session => {
+                                const sessionCard = document.createElement('div');
+                                sessionCard.className = 'session-card';
+                                sessionCard.innerHTML = `
+                                    <img src="${session.image}" alt="${session.name}" class="session-image">
+                                    <h3>${session.name}</h3>
+                                    <p><i class="fas fa-calendar-alt"></i> ${session.date} at ${session.time}</p>
+                                    <p><i class="fas fa-map-marker-alt"></i> ${session.location}</p>
+                                    <p><i class="fas fa-user-tie"></i> ${session.instructor}</p>
+                                    <p>${session.description.substring(0, 80)}...</p>
+                                `;
+                                sessionsGrid.appendChild(sessionCard);
+                            });
+                        }
+            
+                        // Render club-specific events
+                        function renderClubEvents(clubId) {
+                            const club = clubsData.find(c => c.id == clubId);
+                            clubEventsList.innerHTML = '';
+                            
+                            if (club && club.events) {
+                                club.events.forEach(event => {
+                                    const eventCard = document.createElement('div');
+                                    eventCard.className = 'event-card';
+                                    eventCard.innerHTML = `
+                                        <img src="${event.image}" alt="${event.name}" class="event-image">
+                                        <h3>${event.name}</h3>
+                                        <p><i class="fas fa-calendar-alt"></i> ${event.date} at ${event.time}</p>
+                                        <p><i class="fas fa-map-marker-alt"></i> ${event.location}</p>
+                                        <p>${event.description.substring(0, 80)}...</p>
+                                    `;
+                                    clubEventsList.appendChild(eventCard);
+                                });
+                            }
+                        }
+            
+                        // Render club team
+                        function renderClubTeam(clubId) {
+                            const club = clubsData.find(c => c.id == clubId);
+                            clubTeamGrid.innerHTML = '';
+                            
+                            if (club && club.team) {
+                                club.team.forEach(member => {
+                                    const memberCard = document.createElement('div');
+                                    memberCard.className = 'team-member';
+                                    memberCard.innerHTML = `
+                                        <img src="${member.image}" alt="${member.name}">
+                                        <h4>${member.name}</h4>
+                                        <p>${member.role}</p>
+                                    `;
+                                    clubTeamGrid.appendChild(memberCard);
+                                });
+                            }
+                        }
+            
+                        // Render attendance list
+                        function renderAttendanceList(clubId) {
+                            const club = clubsData.find(c => c.id == clubId);
+                            attendanceList.innerHTML = '';
+                            
+                            if (club && club.currentEvent && club.currentEvent.rsvpList) {
+                                const totalRSVP = club.currentEvent.rsvpList.length;
+                                let presentCount = 0;
+                                
+                                club.currentEvent.rsvpList.forEach(attendee => {
+                                    const li = document.createElement('li');
+                                    li.textContent = attendee.name;
+                                    
+                                    // Add attendance status
+                                    const status = document.createElement('span');
+                                    status.className = 'attendance-status';
+                                    
+                                    if (attendee.present) {
+                                        status.textContent = 'Present';
+                                        status.classList.add('present');
+                                        presentCount++;
+                                    } else {
+                                        status.textContent = 'Absent';
+                                        status.classList.add('absent');
+                                    }
+                                    
+                                    li.appendChild(status);
+                                    attendanceList.appendChild(li);
+                                });
+                                
+                                // Update attendance count
+                                document.getElementById('attendanceCount').textContent = presentCount;
+                                document.getElementById('totalRSVP').textContent = totalRSVP;
+                                
+                                // Generate QR code for the current event
+                                generateQRCode(clubId);
+                            }
+                        }
+                        
+                        // Generate QR code for event check-in
+                        function generateQRCode(clubId) {
+                            const club = clubsData.find(c => c.id == clubId);
+                            if (club && club.currentEvent) {
+                                // In a real app, this would generate a unique QR code for each event
+                                // For demo purposes, we'll just use a static image
+                                const qrCodeImg = document.getElementById('qrCodeImage');
+                                qrCodeImg.src = `img/qr-code-${clubId}.png`;
+                                qrCodeImg.alt = `Check-in QR for ${club.currentEvent.name}`;
+                                
+                                // Add click handler for QR code to mark attendance
+                                qrCodeImg.addEventListener('click', function() {
+                                    markAttendance(clubId);
+                                });
+                            }
+                        }
+                        
+                        // Mark attendance (simulated)
+                        function markAttendance(clubId) {
+                            const club = clubsData.find(c => c.id == clubId);
+                            if (club && club.currentEvent) {
+                                const studentName = prompt("Enter your name to mark attendance:");
+                                if (studentName) {
+                                    const attendee = club.currentEvent.rsvpList.find(a => a.name.toLowerCase() === studentName.toLowerCase());
+                                    if (attendee) {
+                                        attendee.present = true;
+                                        renderAttendanceList(clubId);
+                                        alert("Attendance marked successfully!");
+                                    } else {
+                                        alert("You are not registered for this event.");
+                                    }
+                                }
+                            }
+                        }
+            
+                        // Show club details
+                        function showClubDetails(clubId) {
+                            const club = clubsData.find(c => c.id == clubId);
+                            if (club) {
+                                document.getElementById('clubDetailName').textContent = club.name;
+                                document.getElementById('clubDetailDescription').textContent = club.description;
+                                document.getElementById('clubDetailMembers').textContent = club.members;
+                                document.getElementById('clubDetailRating').textContent = club.rating;
+                                document.getElementById('clubDetailFounded').textContent = club.founded;
+                                document.getElementById('clubDetailLogo').src = club.image;
+                                
+                                // Current event
+                                if (club.currentEvent) {
+                                    document.getElementById('currentEventName').textContent = club.currentEvent.name;
+                                    document.getElementById('currentEventDate').textContent = club.currentEvent.date;
+                                    document.getElementById('currentEventTime').textContent = club.currentEvent.time;
+                                    document.getElementById('currentEventLocation').textContent = club.currentEvent.location;
+                                    document.getElementById('currentEventDescription').textContent = club.currentEvent.description;
+                                }
+                                
+                                renderClubEvents(clubId);
+                                renderClubTeam(clubId);
+                                renderAttendanceList(clubId);
+                                
+                                mainContent.style.display = 'none';
+                                clubDetails.style.display = 'block';
+                            }
+                        }
+                        
+                        // Show event details
+                        function showEventDetails(event) {
+                            document.getElementById('eventDetailsName').textContent = event.name;
+                            document.getElementById('eventDetailsDate').textContent = event.date;
+                            document.getElementById('eventDetailsTime').textContent = event.time;
+                            document.getElementById('eventDetailsLocation').textContent = event.location;
+                            document.getElementById('eventDetailsDescription').textContent = event.description;
+                            document.getElementById('eventDetailsImage').src = event.image;
+                            
+                            // Set RSVP button data
+                            const rsvpBtn = document.getElementById('rsvpFromDetails');
+                            rsvpBtn.dataset.eventName = event.name;
+                            rsvpBtn.dataset.eventDescription = event.description;
+                            
+                            document.getElementById('eventDetailsModal').style.display = 'flex';
+                            document.body.style.overflow = 'hidden';
+                        }
+            
+                        // Setup banner slider
+                        function setupBannerSlider() {
+                            const banners = document.querySelectorAll('.banner');
+                            const totalSlides = banners.length;
+                            
+                            // Create dots
+                            bannerDots.innerHTML = '';
+                            for (let i = 0; i < totalSlides; i++) {
+                                const dot = document.createElement('div');
+                                dot.className = 'banner-dot';
+                                if (i === 0) dot.classList.add('active');
+                                dot.dataset.index = i;
+                                dot.addEventListener('click', () => goToSlide(i));
+                                bannerDots.appendChild(dot);
+                            }
+                            
+                            function goToSlide(index) {
+                                if (index < 0) index = totalSlides - 1;
+                                if (index >= totalSlides) index = 0;
+                                
+                                currentSlide = index;
+                                bannerSlider.style.transform = `translateX(-${currentSlide * 100}%)`;
+                                
+                                // Update active dot
+                                document.querySelectorAll('.banner-dot').forEach((dot, i) => {
+                                    dot.classList.toggle('active', i === currentSlide);
+                                });
+                                
+                                // Reset auto-rotation timer
+                                resetBannerInterval();
+                            }
+                            
+                            function resetBannerInterval() {
+                                clearInterval(bannerInterval);
+                                bannerInterval = setInterval(() => goToSlide(currentSlide + 1), 5000);
+                            }
+                            
+                            prevBanner.addEventListener('click', () => goToSlide(currentSlide - 1));
+                            nextBanner.addEventListener('click', () => goToSlide(currentSlide + 1));
+                            
+                            // Start auto-rotation
+                            resetBannerInterval();
+                            
+                            // Pause on hover
+                            bannerSlider.addEventListener('mouseenter', () => clearInterval(bannerInterval));
+                            bannerSlider.addEventListener('mouseleave', resetBannerInterval);
+                        }
+            
+                        // Setup search functionality
+                        function setupSearch() {
+                            searchInput.addEventListener('input', function() {
+                                const query = this.value.toLowerCase();
+                                searchResults.innerHTML = '';
+                                
+                                if (query.length < 2) {
+                                    searchResults.style.display = 'none';
+                                    return;
+                                }
+                                
+                                const results = searchData.filter(item => 
+                                    item.name.toLowerCase().includes(query) || 
+                                    item.description.toLowerCase().includes(query)
+                                );
+                                
+                                if (results.length > 0) {
+                                    results.forEach(result => {
+                                        const item = document.createElement('div');
+                                        item.className = 'search-result-item';
+                                        item.innerHTML = `
+                                            <strong>${result.name}</strong>
+                                            <p>${result.description}</p>
+                                        `;
+                                        item.addEventListener('click', function() {
+                                            handleSearchResult(result);
+                                            searchInput.value = '';
+                                            searchResults.style.display = 'none';
+                                        });
+                                        searchResults.appendChild(item);
+                                    });
+                                    searchResults.style.display = 'block';
+                                } else {
+                                    searchResults.style.display = 'none';
+                                }
+                            });
+                            
+                            // Close search results when clicking outside
+                            document.addEventListener('click', function(e) {
+                                if (!searchContainer.contains(e.target)) {
+                                    searchResults.style.display = 'none';
+                                }
+                            });
+                        }
+            
+                        // Handle search result selection
+                        function handleSearchResult(result) {
+                            switch(result.type) {
+                                case 'club':
+                                    const club = clubsData.find(c => c.name.toLowerCase() === result.name.toLowerCase());
+                                    if (club) showClubDetails(club.id);
+                                    break;
+                                case 'event':
+                                    const event = [...eventsData, ...clubsData.flatMap(c => c.events)]
+                                        .find(e => e.name.toLowerCase() === result.name.toLowerCase());
+                                    if (event) showEventDetails(event);
+                                    break;
+                                case 'session':
+                                    const session = sessionsData.find(s => s.name.toLowerCase() === result.name.toLowerCase());
+                                    if (session) showEventDetails(session);
+                                    break;
+                                case 'home':
+                                    mainContent.style.display = 'block';
+                                    clubDetails.style.display = 'none';
+                                    break;
+                                case 'about':
+                                    // Scroll to about section
+                                    document.querySelector('.about-section').scrollIntoView({ behavior: 'smooth' });
+                                    break;
+                                default:
+                                    alert(`Navigating to ${result.name}`);
+                            }
+                        }
+            
+                        // Setup event listeners
+                        function setupEventListeners() {
+                            // Back to clubs from details view
+                            backToClubs.addEventListener('click', function(e) {
+                                e.preventDefault();
+                                clubDetails.style.display = 'none';
+                                mainContent.style.display = 'block';
+                            });
+                            
+                            // Club card clicks
+                            document.addEventListener('click', function(e) {
+                                const clubCard = e.target.closest('.club-card');
+                                if (clubCard && !e.target.closest('.club-actions')) {
+                                    showClubDetails(clubCard.dataset.id);
+                                }
+                                
+                                // Edit club button
+                                const editBtn = e.target.closest('.edit-club');
+                                if (editBtn) {
+                                    const clubCard = editBtn.closest('.club-card');
+                                    const clubId = clubCard.dataset.id;
+                                    const club = clubsData.find(c => c.id == clubId);
+                                    
+                                    if (club) {
+                                        document.getElementById('clubName').value = club.name;
+                                        document.getElementById('clubDescription').value = club.description;
+                                        document.getElementById('clubLeader').value = club.leader;
+                                        document.getElementById('clubMembers').value = club.members;
+                                        document.getElementById('clubImage').value = club.image;
+                                        document.getElementById('clubRating').value = club.rating;
+                                        
+                                        // Store the club ID in the form for updating
+                                        document.getElementById('clubForm').dataset.editingId = clubId;
+                                        
+                                        // Show the modal
+                                        document.getElementById('addClubModal').style.display = 'flex';
+                                        document.body.style.overflow = 'hidden';
+                                    }
+                                }
+                                
+                                // Delete club button
+                                const deleteBtn = e.target.closest('.delete-club');
+                                if (deleteBtn) {
+                                    if (confirm('Are you sure you want to delete this club?')) {
+                                        const clubCard = deleteBtn.closest('.club-card');
+                                        const clubId = parseInt(clubCard.dataset.id);
+                                        const index = clubsData.findIndex(c => c.id === clubId);
+                                        
+                                        if (index !== -1) {
+                                            clubsData.splice(index, 1);
+                                            renderClubs();
+                                        }
+                                    }
+                                }
+                            });
+                            
+                            // Event card clicks
+                            document.addEventListener('click', function(e) {
+                                const eventImage = e.target.closest('.event-image');
+                                if (eventImage) {
+                                    const eventCard = eventImage.closest('.event-card');
+                                    const eventName = eventCard.querySelector('h3').textContent;
+                                    
+                                    // Find event in eventsData or club events
+                                    let event = eventsData.find(ev => ev.name === eventName);
+                                    if (!event) {
+                                        // Check club events
+                                        for (const club of clubsData) {
+                                            event = club.events.find(ev => ev.name === eventName);
+                                            if (event) break;
+                                        }
+                                    }
+                                    
+                                    if (event) showEventDetails(event);
+                                }
+                            });
+                            
+                            // Session card clicks
+                            document.addEventListener('click', function(e) {
+                                const sessionImage = e.target.closest('.session-image');
+                                if (sessionImage) {
+                                    const sessionCard = sessionImage.closest('.session-card');
+                                    const sessionName = sessionCard.querySelector('h3').textContent;
+                                    const session = sessionsData.find(s => s.name === sessionName);
+                                    
+                                    if (session) showEventDetails(session);
+                                }
+                            });
+                            
+                            // Add Club Modal
+                            const addClubBtn = document.getElementById('addClubBtn');
+                            const closeClubModal = document.getElementById('closeClubModal');
+                            const cancelClub = document.getElementById('cancelClub');
+                            const clubForm = document.getElementById('clubForm');
+                            
+                            addClubBtn.addEventListener('click', function() {
+                                clubForm.reset();
+                                clubForm.removeAttribute('data-editing-id');
+                                document.getElementById('addClubModal').style.display = 'flex';
+                                document.body.style.overflow = 'hidden';
+                            });
+                            
+                            closeClubModal.addEventListener('click', closeAddClubModal);
+                            cancelClub.addEventListener('click', closeAddClubModal);
+                            
+                            function closeAddClubModal() {
+                                document.getElementById('addClubModal').style.display = 'none';
+                                document.body.style.overflow = 'auto';
+                            }
+                            
+                            // Click outside modal to close
+                            document.getElementById('addClubModal').addEventListener('click', function(e) {
+                                if (e.target === this) {
+                                    closeAddClubModal();
+                                }
+                            });
+                            
+                            // Club form submission
+                            clubForm.addEventListener('submit', function(e) {
+                                e.preventDefault();
+                                
+                                const clubData = {
+                                    id: clubsData.length > 0 ? Math.max(...clubsData.map(c => c.id)) + 1 : 1,
+                                    name: document.getElementById('clubName').value,
+                                    description: document.getElementById('clubDescription').value,
+                                    leader: document.getElementById('clubLeader').value,
+                                    coLeader: "To be assigned",
+                                    members: document.getElementById('clubMembers').value,
+                                    image: document.getElementById('clubImage').value,
+                                    rating: document.getElementById('clubRating').value,
+                                    founded: new Date().getFullYear(),
+                                    team: [
+                                        { name: document.getElementById('clubLeader').value, role: "Lead", image: "img/team-default.jpg" },
+                                        { name: "To be assigned", role: "Co-Lead", image: "img/team-default.jpg" }
+                                    ],
+                                    currentEvent: null,
+                                    events: [],
+                                    attendance: []
+                                };
+                                
+                                // Check if we're editing an existing club
+                                const editingId = this.dataset.editingId;
+                                if (editingId) {
+                                    const index = clubsData.findIndex(c => c.id == editingId);
+                                    if (index !== -1) {
+                                        // Preserve the existing data when editing
+                                        clubData.team = clubsData[index].team;
+                                        clubData.currentEvent = clubsData[index].currentEvent;
+                                        clubData.events = clubsData[index].events;
+                                        clubData.attendance = clubsData[index].attendance;
+                                        clubsData[index] = clubData;
+                                    }
+                                } else {
+                                    clubsData.push(clubData);
+                                }
+                                
+                                renderClubs();
+                                closeAddClubModal();
+                            });
+                            
+                            // Add Event Modal
+                            const addEventBtn = document.getElementById('addEventBtn');
+                            const closeEventModal = document.getElementById('closeEventModal');
+                            const cancelEvent = document.getElementById('cancelEvent');
+                            const eventForm = document.getElementById('eventForm');
+                            
+                            addEventBtn.addEventListener('click', function() {
+                                eventForm.reset();
+                                document.getElementById('addEventModal').style.display = 'flex';
+                                document.body.style.overflow = 'hidden';
+                            });
+                            
+                            closeEventModal.addEventListener('click', closeAddEventModal);
+                            cancelEvent.addEventListener('click', closeAddEventModal);
+                            
+                            function closeAddEventModal() {
+                                document.getElementById('addEventModal').style.display = 'none';
+                                document.body.style.overflow = 'auto';
+                            }
+                            
+                            // Click outside modal to close
+                            document.getElementById('addEventModal').addEventListener('click', function(e) {
+                                if (e.target === this) {
+                                    closeAddEventModal();
+                                }
+                            });
+                            
+                            // Event form submission
+                            eventForm.addEventListener('submit', function(e) {
+                                e.preventDefault();
+                                
+                                const eventData = {
+                                    name: document.getElementById('eventName').value,
+                                    date: document.getElementById('eventDate').value,
+                                    time: document.getElementById('eventTime').value,
+                                    location: document.getElementById('eventLocation').value,
+                                    description: document.getElementById('eventDescription').value,
+                                    image: document.getElementById('eventImage').value,
+                                    rsvpList: []
+                                };
+                                
+                                eventsData.push(eventData);
+                                renderEvents();
+                                closeAddEventModal();
+                            });
+                            
+                            // Add Session Modal
+                            const addSessionBtn = document.getElementById('addSessionBtn');
+                            const closeSessionModal = document.getElementById('closeSessionModal');
+                            const cancelSession = document.getElementById('cancelSession');
+                            const sessionForm = document.getElementById('sessionForm');
+                            
+                            addSessionBtn.addEventListener('click', function() {
+                                sessionForm.reset();
+                                document.getElementById('addSessionModal').style.display = 'flex';
+                                document.body.style.overflow = 'hidden';
+                            });
+                            
+                            closeSessionModal.addEventListener('click', closeAddSessionModal);
+                            cancelSession.addEventListener('click', closeAddSessionModal);
+                            
+                            function closeAddSessionModal() {
+                                document.getElementById('addSessionModal').style.display = 'none';
+                                document.body.style.overflow = 'auto';
+                            }
+                            
+                            // Click outside modal to close
+                            document.getElementById('addSessionModal').addEventListener('click', function(e) {
+                                if (e.target === this) {
+                                    closeAddSessionModal();
+                                }
+                            });
+                            
+                            // Session form submission
+                            sessionForm.addEventListener('submit', function(e) {
+                                e.preventDefault();
+                                
+                                const sessionData = {
+                                    name: document.getElementById('sessionName').value,
+                                    date: document.getElementById('sessionDate').value,
+                                    time: document.getElementById('sessionTime').value,
+                                    location: document.getElementById('sessionLocation').value,
+                                    instructor: document.getElementById('sessionInstructor').value,
+                                    description: document.getElementById('sessionDescription').value,
+                                    image: document.getElementById('sessionImage').value,
+                                    rsvpList: []
+                                };
+                                
+                                sessionsData.push(sessionData);
+                                renderSessions();
+                                closeAddSessionModal();
+                            });
+                            
+                            // RSVP Modal
+                            const rsvpButton = document.getElementById('rsvpButton');
+                            const rsvpFromDetails = document.getElementById('rsvpFromDetails');
+                            const closeRsvp = document.getElementById('closeRsvp');
+                            const cancelRsvp = document.getElementById('cancelRsvp');
+                            const rsvpForm = document.getElementById('rsvpForm');
+                            const rsvpOverlay = document.getElementById('rsvpOverlay');
+                            
+                            rsvpButton.addEventListener('click', function() {
+                                document.getElementById('rsvpEventTitle').textContent = "Annual Tech Hackathon";
+                                document.getElementById('rsvpEventDescription').textContent = "Join us for 24 hours of coding, learning and fun!";
+                                rsvpOverlay.style.display = 'flex';
+                                document.body.style.overflow = 'hidden';
+                            });
+                            
+                            rsvpFromDetails.addEventListener('click', function() {
+                                document.getElementById('rsvpEventTitle').textContent = this.dataset.eventName;
+                                document.getElementById('rsvpEventDescription').textContent = this.dataset.eventDescription;
+                                rsvpOverlay.style.display = 'flex';
+                                document.body.style.overflow = 'hidden';
+                            });
+                            
+                            closeRsvp.addEventListener('click', closeRsvpModal);
+                            cancelRsvp.addEventListener('click', closeRsvpModal);
+                            
+                            function closeRsvpModal() {
+                                rsvpOverlay.style.display = 'none';
+                                document.body.style.overflow = 'auto';
+                            }
+                            
+                            // Click outside modal to close
+                            rsvpOverlay.addEventListener('click', function(e) {
+                                if (e.target === this) {
+                                    closeRsvpModal();
+                                }
+                            });
+                            
+                            // RSVP form submission
+                            rsvpForm.addEventListener('submit', function(e) {
+                                e.preventDefault();
+                                
+                                const name = document.getElementById('name').value;
+                                const email = document.getElementById('email').value;
+                                const studentId = document.getElementById('studentId').value;
+                                const year = document.getElementById('year').value;
+                                
+                                // In a real app, this would save to a database
+                                // For demo, we'll just show an alert
+                                alert(`Thank you ${name} (${studentId}) for registering!\nA confirmation has been sent to ${email}`);
+                                
+                                // Add to RSVP list (for demo, we'll add to the first club's current event)
+                                if (clubsData.length > 0 && clubsData[0].currentEvent) {
+                                    clubsData[0].currentEvent.rsvpList.push({
+                                        name: name,
+                                        email: email,
+                                        studentId: studentId,
+                                        year: year,
+                                        present: false
+                                    });
+                                    
+                                    // Update attendance display if on club details page
+                                    if (clubDetails.style.display === 'block') {
+                                        renderAttendanceList(clubsData[0].id);
+                                    }
+                                }
+                                
+                                closeRsvpModal();
+                                this.reset();
+                            });
+                            
+                            // Event Details Modal
+                            const closeEventDetails = document.getElementById('closeEventDetails');
+                            const eventDetailsModal = document.getElementById('eventDetailsModal');
+                            
+                            closeEventDetails.addEventListener('click', function() {
+                                eventDetailsModal.style.display = 'none';
+                                document.body.style.overflow = 'auto';
+                            });
+                            
+                            // Click outside modal to close
+                            eventDetailsModal.addEventListener('click', function(e) {
+                                if (e.target === this) {
+                                    eventDetailsModal.style.display = 'none';
+                                    document.body.style.overflow = 'auto';
+                                }
+                            });
+                        }
+            
+                        // Initialize the application
+                        init();
+                    });
+                </script>
+                <footer>...</footer>
+                <div id="team-members"></div>  <!-- 👈 Paste Here -->
+                <!-- Login Modal -->
+<div id="loginModal" class="modal-overlay">
+    <div class="modal-container">
+        <button class="close-btn">&times;</button>
+        <div class="modal-header">
+            <h2>Login to ADYPU Clubs</h2>
+        </div>
+        <form id="loginForm" class="modal-form">
+            <div class="form-group">
+                <label for="loginEmail">University Email</label>
+                <input type="email" id="loginEmail" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" class="form-control" required>
+            </div>
+            <button type="submit" class="btn">Login</button>
+            <p class="auth-switch">Don't have an account? <a href="#" id="showRegister">Register</a></p>
+        </form>
+    </div>
+</div>
+<!-- Registration Modal -->
+<div id="registerModal" class="modal-overlay">
+    <div class="modal-container">
+        <button class="close-btn">&times;</button>
+        <div class="modal-header">
+            <h2>Create Account</h2>
+        </div>
+        <form id="registerForm" class="modal-form">
+            <div class="form-group">
+                <label for="regName">Full Name</label>
+                <input type="text" id="regName" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="regEmail">University Email</label>
+                <input type="email" id="regEmail" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="regStudentId">Student ID</label>
+                <input type="text" id="regStudentId" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="regPassword">Password</label>
+                <input type="password" id="regPassword" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="regAvatar">Avatar URL (optional)</label>
+                <input type="text" id="regAvatar" class="form-control">
+            </div>
+            <button type="submit" class="btn">Register</button>
+            <p class="auth-switch">Already have an account? <a href="#" id="showLogin">Login</a></p>
+        </form>
+    </div>
+</div>
+
+<!-- User Profile Modal -->
+<div id="profileModal" class="modal-overlay">
+    <div class="modal-container">
+        <button class="close-btn">&times;</button>
+        <div class="modal-header">
+            <h2>My Profile</h2>
+        </div>
+        <div class="profile-content">
+            <div class="profile-header">
+                <img id="profileAvatar" src="img/default-avatar.jpg" alt="Profile">
+                <h3 id="profileName"></h3>
+                <p id="profileEmail"></p>
+                <p id="profileStudentId"></p>
+            </div>
+            <div class="profile-section">
+                <h4>My Activity</h4>
+                <div class="activity-tabs">
+                    <button class="tab-btn active" data-tab="events">Events</button>
+                    <button class="tab-btn" data-tab="clubs">Clubs</button>
+                    <button class="tab-btn" data-tab="sessions">Sessions</button>
+                </div>
+                <div class="activity-content">
+                    <div id="eventsTab" class="tab-content active">
+                        <h5>Events Attended</h5>
+                        <ul id="userEventsList"></ul>
+                    </div>
+                    <div id="clubsTab" class="tab-content">
+                        <h5>My Clubs</h5>
+                        <ul id="userClubsList"></ul>
+                    </div>
+                    <div id="sessionsTab" class="tab-content">
+                        <h5>Training Sessions</h5>
+                        <ul id="userSessionsList"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Load scripts in this order -->
+<script src="js/auth.js"></script>
+<script src="js/rsvp.js"></script>
+<script src="js/main.js"></script>
+                
+            </body>
+            </body>
+            </html>

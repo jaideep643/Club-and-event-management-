@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADYPU Club Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Existing styles remain unchanged */
+    </style>
+</head>
+<body>
+    <!-- Main Website Content -->
+    <div id="mainContent">
+        <header>
+            <nav class="navbar">
+                <img src="img/adypu-logo.png" alt="ADYPU Club Portal" class="logo">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search for clubs, events, and more...">
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+                <div class="nav-links">
+                    <a href="#" class="active">Home</a>
+                    <a href="#">Events</a>
+                    <a href="#">Clubs</a>
+                    <a href="#">About</a>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Banner Slider -->
+        <div class="banner-container">
+            <div class="banner-slider" id="bannerSlider">
+                <div class="banner">
+                    <img src="img/bannerq.jpg" alt="Hackathon Event">
+                    <div class="banner-content">
+                        <h1>Annual Tech Hackathon</h1>
+                        <p>Join us for 24 hours of coding, learning and fun!</p>
+                        <button id="rsvpButton" class="rsvp-btn">RSVP NOW</button>
+                    </div>
+                </div>
+                <!-- Additional banners -->
+            </div>
+            <div class="banner-nav">
+                <button id="prevBanner"><i class="fas fa-chevron-left"></i></button>
+                <button id="nextBanner"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="banner-dots" id="bannerDots"></div>
+        </div>
+
+        <div class="container">
+            <div class="about-section">
+                <h2>About ADYPU Clubs</h2>
+                <p>Welcome to the ADYPU Club Portal, your gateway to student organizations and activities at Ajeenkya DY Patil University. Our clubs provide opportunities for students to explore their interests, develop new skills, and connect with like-minded peers.</p>
+                <p>From technical clubs like GDSC and Qurians to cultural organizations like House of Arts, we have something for everyone. Join a club today and start your journey of learning and growth!</p>
+            </div>
+
+            <h2 class="section-title">Our Clubs</h2>
+            <button id="addClubBtn" class="add-club-btn">
+                <i class="fas fa-plus"></i> Add New Club
+            </button>
+            <div class="clubs-grid" id="clubsGrid">
+                <!-- Clubs will be loaded dynamically -->
+            </div>
+
+            <h2 class="section-title">Upcoming Events</h2>
+            <button id="addEventBtn" class="add-event-btn">
+                <i class="fas fa-plus"></i> Add New Event
+            </button>
+            <div class="events-grid" id="eventsGrid">
+                <!-- Events will be loaded dynamically -->
+            </div>
+
+            <!-- New Sessions Section -->
+            <h2 class="section-title">Upcoming Sessions</h2>
+            <div class="sessions-grid" id="sessionsGrid">
+                <!-- Sessions will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Club Details Page -->
+    <div id="clubDetails" class="club-details">
+        <!-- Club details content -->
+    </div>
+
+    <!-- RSVP Form Overlay -->
+    <div id="rsvpOverlay" class="modal-overlay">
+        <div class="modal-container">
+            <button id="closeRsvp" class="close-btn">&times;</button>
+            <div class="modal-header">
+                <h2>Tech Hackathon RSVP</h2>
+                <p>Register for our annual coding competition</p>
+            </div>
+            <form id="rsvpForm" class="modal-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">University Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="Enter your university email" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentId">Student ID</label>
+                    <input type="text" id="studentId" class="form-control" placeholder="Enter your student ID" required>
+                </div>
+                <div class="form-group">
+                    <label for="year">Current Year</label>
+                    <select id="year" class="form-control">
+                        <option value="first">First Year</option>
+                        <option value="second">Second Year</option>
+                        <option value="third">Third Year</option>
+                        <option value="fourth">Fourth Year</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Submit RSVP</button>
+                <button type="button" id="cancelRsvp" class="btn btn-secondary">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Club Modal -->
+    <div id="addClubModal" class="modal-overlay">
+        <!-- Add Club Modal content -->
+    </div>
+
+    <!-- Add Event Modal -->
+    <div id="addEventModal" class="modal-overlay">
+        <!-- Add Event Modal content -->
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const mainContent = document.getElementById('mainContent');
+            const clubDetails = document.getElementById('clubDetails');
+            const backToClubs = document.getElementById('backToClubs');
+            const clubsGrid = document.getElementById('clubsGrid');
+            const eventsGrid = document.getElementById('eventsGrid');
+            const sessionsGrid = document.getElementById('sessionsGrid');
+            const clubEventsList = document.getElementById('clubEventsList');
+            const clubTeamGrid = document.getElementById('clubTeamGrid');
+            const attendanceList = document.getElementById('attendanceList');
+            const searchInput = document.getElementById('searchInput');
+            const searchResults = document.getElementById('searchResults');
+
+            // Banner elements
+            const bannerSlider = document.getElementById('bannerSlider');
+            const prevBanner = document.getElementById('prevBanner');
+            const nextBanner = document.getElementById('nextBanner');
+            const bannerDots = document.getElementById('bannerDots');
+            let currentSlide = 0;
+            let bannerInterval;
+
+            // Sample data for clubs, events, and sessions
+            const clubsData = [
+                // Existing club data
+            ];
+
+            const eventsData = [
+                // Existing event data
+            ];
+
+            const sessionsData = [
+                {
+                    name: "Android Workshop",
+                    date: "2023-11-15",
+                    time: "14:00",
+                    location: "Tech Lab 101",
+                    description: "Learn Android development basics"
+                },
+                {
+                    name: "Blockchain Workshop",
+                    date: "2023-12-10",
+                    time: "15:00",
+                    location: "Seminar Hall",
+                    description: "Introduction to blockchain technology"
+                }
+            ];
+
+            // Initialize the app
+            function init() {
+                renderClubs();
+                renderEvents();
+                renderSessions();
+                setupBannerSlider();
+                setupEventListeners();
+                setupSearch();
+            }
+
+            // Render sessions to the grid
+            function renderSessions() {
+                sessionsGrid.innerHTML = '';
+                sessionsData.forEach(session => {
+                    const sessionCard = document.createElement('div');
+                    sessionCard.className = 'event-card';
+                    sessionCard.innerHTML = `
+                        <h3>${session.name}</h3>
+                        <p><i class="fas fa-calendar-alt"></i> ${session.date} at ${session.time}</p>
+                        <p><i class="fas fa-map-marker-alt"></i> ${session.location}</p>
+                        <p>${session.description}</p>
+                        <button class="rsvp-btn">RSVP NOW</button>
+                    `;
+                    sessionsGrid.appendChild(sessionCard);
+                });
+            }
+
+            // Existing functions for rendering clubs and events
+
+            // Setup event listeners
+            function setupEventListeners() {
+                // Existing event listeners
+
+                // RSVP button click
+                document.querySelectorAll('.rsvp-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        document.getElementById('rsvpOverlay').style.display = 'flex';
+                        document.body.style.overflow = 'hidden';
+                    });
+                });
+
+                // RSVP form submission
+                document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const studentId = document.getElementById('studentId').value;
+                    const year = document.getElementById('year').value;
+                    saveRSVPData(name, email, studentId, year);
+                    alert('RSVP submitted!');
+                    closeRsvpModal();
+                });
+            }
+
+            // Save RSVP data
+            function saveRSVPData(name, email, studentId, year) {
+                // Save RSVP data logic
+                console.log("RSVP Data Saved:", { name, email, studentId, year });
+            }
+
+            // Close RSVP modal
+            function closeRsvpModal() {
+                document.getElementById('rsvpOverlay').style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+
+            // Initialize the app
+            init();
+        });
+    </script>
+</body>
+</html>
